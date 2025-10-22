@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "dgSpecHash": "r26rbD1OCTg=",
+  "success": false,
+  "projectFilePath": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "No se puede cargar el índice de servicio del origen https://api.nuget.org/v3/index.json.\r\n  Error al enviar la solicitud.\r\n  No se puede resolver el nombre remoto: 'api.nuget.org'",
+      "projectPath": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
+      "filePath": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
+      "libraryId": "Microsoft.AspNetCore.OpenApi",
+      "targetGraphs": []
+    }
+  ]
+}
