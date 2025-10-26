@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'grupos_screen.dart';
 import 'tareas_screen.dart';
+import '../screens/asistencias_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -65,6 +66,28 @@ class HomeScreen extends StatelessWidget {
                       },
                     ),
                     
+                    const SizedBox(height: 24.0), // AÑADE ESTE ESPACIADO
+                    
+                    // NUEVA Tarjeta Asistencia
+                    _buildOptionCard(
+                      context: context,
+                      title: 'Tomar Asistencia',
+                      subtitle: 'Registra asistencia de estudiantes',
+                      icon: Icons.assignment_ind_rounded,
+                      iconColor: Colors.orange,
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFFf46b45), Color(0xFFeea849)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const AsistenciaScreen()),
+                        );
+                      },
+                    ),
+                    
                     // Espaciador flexible
                     const Spacer(),
                     
@@ -80,6 +103,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  // Los métodos _buildHeader, _buildOptionCard y _buildFooter permanecen igual...
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

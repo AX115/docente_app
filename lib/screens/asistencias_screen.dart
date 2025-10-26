@@ -1,165 +1,179 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import '../services/api_service.dart';
+import '../models/grupo.dart';
 import '../models/alumno.dart';
 import '../models/asistencia.dart';
-import '../services/api_service.dart';
 
-class AsistenciasScreen extends StatefulWidget {
-  final int grupoId;
-  final String nombreGrupo;
+class AsistenciaScreen extends StatefulWidget {
+  final int? grupoId;
+  final String? nombreGrupo;
 
-  const AsistenciasScreen({
+  const AsistenciaScreen({
     super.key,
-    required this.grupoId,
-    required this.nombreGrupo,
+    this.grupoId,
+    this.nombreGrupo,
   });
 
   @override
-  State<AsistenciasScreen> createState() => _AsistenciasScreenState();
+  State<AsistenciaScreen> createState() => _AsistenciaScreenState();
 }
 
-class _AsistenciasScreenState extends State<AsistenciasScreen> {
-  List<Alumno> alumnos = [];
-  List<Asistencia> asistencias = [];
-  DateTime fechaSeleccionada = DateTime.now();
-  bool isLoading = true;
-  bool isSaving = false;
-  String error = '';
+class _AsistenciaScreenState extends State<AsistenciaScreen> {
+  List<Grupo> _grupos = [];
+  Grupo? _grupoSeleccionado;
+  List<Alumno> _alumnos = [];
+  DateTime _fechaSeleccionada = DateTime.now();
+  bool _cargando = false;
+  bool _asistenciasCargadas = false;
 
   @override
   void initState() {
     super.initState();
-    _cargarDatos();
+    _cargarGrupos();
   }
 
-  Future<void> _cargarDatos() async {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.grupoId != null && _grupos.isNotEmpty) {
+      _seleccionarGrupoPorId(widget.grupoId!);
+    }
+  }
+
+  void _seleccionarGrupoPorId(int grupoId) {
+    final grupo = _grupos.firstWhere(
+      (g) => g.id == grupoId,
+      orElse: () => _grupos.first,
+    );
+    setState(() {
+      _grupoSeleccionado = grupo;
+    });
+    _cargarAlumnos();
+  }
+
+  Future<void> _cargarGrupos() async {
+    setState(() {
+      _cargando = true;
+    });
     try {
+      final grupos = await ApiService.getGrupos();
       setState(() {
-        isLoading = true;
-        error = '';
+        _grupos = grupos;
+        _cargando = false;
       });
 
-      // Cargar alumnos del grupo
-      final listaAlumnos = await ApiService.getAlumnosPorGrupo(widget.grupoId);
-      
-      // Cargar asistencias existentes para la fecha seleccionada
-      final listaAsistencias = await ApiService.getAsistenciasPorGrupoYFecha(
-        widget.grupoId, 
-        fechaSeleccionada
+      if (widget.grupoId != null && grupos.isNotEmpty) {
+        _seleccionarGrupoPorId(widget.grupoId!);
+      }
+    } catch (e) {
+      setState(() {
+        _cargando = false;
+      });
+      _mostrarError('Error al cargar grupos: $e');
+    }
+  }
+
+  Future<void> _cargarAlumnos() async {
+    if (_grupoSeleccionado == null) return;
+
+    setState(() {
+      _cargando = true;
+      _asistenciasCargadas = false;
+    });
+
+    try {
+      final alumnos = await ApiService.getAlumnosPorGrupo(_grupoSeleccionado!.id);
+      final asistenciasExistentes = await ApiService.getAsistenciasPorGrupoYFecha(
+        _grupoSeleccionado!.id,
+        _fechaSeleccionada,
       );
 
+      final asistenciasMap = {
+        for (var asistencia in asistenciasExistentes) asistencia.alumnoId: asistencia
+      };
+
+      for (var alumno in alumnos) {
+        if (asistenciasMap.containsKey(alumno.id)) {
+          alumno.asistenciaEstado = asistenciasMap[alumno.id]!.estado;
+          alumno.asistenciaId = asistenciasMap[alumno.id]!.id;
+        } else {
+          alumno.asistenciaEstado = 'Pendiente';
+          alumno.asistenciaId = null;
+        }
+      }
+
       setState(() {
-        alumnos = listaAlumnos;
-        asistencias = listaAsistencias;
-        isLoading = false;
+        _alumnos = alumnos;
+        _cargando = false;
+        _asistenciasCargadas = true;
       });
     } catch (e) {
       setState(() {
-        error = e.toString();
-        isLoading = false;
+        _cargando = false;
       });
+      _mostrarError('Error al cargar alumnos: $e');
     }
+  }
+
+  void _mostrarError(String mensaje) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(mensaje),
+        backgroundColor: Colors.red,
+      ),
+    );
   }
 
   Future<void> _seleccionarFecha() async {
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: fechaSeleccionada,
+      initialDate: _fechaSeleccionada,
       firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
+      lastDate: DateTime(2030),
     );
-    
-    if (picked != null && picked != fechaSeleccionada) {
+    if (picked != null && picked != _fechaSeleccionada) {
       setState(() {
-        fechaSeleccionada = picked;
+        _fechaSeleccionada = picked;
+        _asistenciasCargadas = false;
       });
-      _cargarDatos();
-    }
-  }
-
-  String _obtenerEstadoAlumno(int alumnoId) {
-    final asistencia = asistencias.firstWhere(
-      (a) => a.alumnoId == alumnoId,
-      orElse: () => Asistencia(
-        id: 0,
-        grupoId: widget.grupoId,
-        alumnoId: alumnoId,
-        fecha: fechaSeleccionada,
-        estado: 'Presente',
-        fechaCreacion: DateTime.now(),
-      ),
-    );
-    return asistencia.estado;
-  }
-
-  void _cambiarEstadoAlumno(int alumnoId, String nuevoEstado) async {
-    try {
-      setState(() {
-        isSaving = true;
-      });
-
-      final asistencia = Asistencia(
-        id: 0,
-        grupoId: widget.grupoId,
-        alumnoId: alumnoId,
-        fecha: fechaSeleccionada,
-        estado: nuevoEstado,
-        fechaCreacion: DateTime.now(),
-      );
-
-      await ApiService.registrarAsistencia(asistencia);
-
-      // Actualizar lista local
-      final index = asistencias.indexWhere((a) => a.alumnoId == alumnoId);
-      if (index != -1) {
-        setState(() {
-          asistencias[index] = asistencia.copyWith(id: asistencias[index].id);
-        });
-      } else {
-        setState(() {
-          asistencias.add(asistencia);
-        });
+      if (_grupoSeleccionado != null) {
+        _cargarAlumnos();
       }
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Asistencia actualizada: $nuevoEstado'),
-          backgroundColor: Colors.green,
-        ),
-      );
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error al actualizar asistencia: $e'),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } finally {
-      setState(() {
-        isSaving = false;
-      });
     }
   }
 
-  Future<void> _guardarTodasAsistencias() async {
-    try {
-      setState(() {
-        isSaving = true;
-      });
+  void _cambiarEstadoAsistencia(int index, String estado) {
+    setState(() {
+      _alumnos[index].asistenciaEstado = estado;
+    });
+  }
 
-      // Crear lista de asistencias para todos los alumnos
-      final asistenciasCompletas = alumnos.map((alumno) {
-        final estado = _obtenerEstadoAlumno(alumno.id);
+  Future<void> _guardarAsistencias() async {
+    if (_grupoSeleccionado == null) return;
+
+    setState(() {
+      _cargando = true;
+    });
+
+    try {
+      final asistencias = _alumnos.map((alumno) {
         return Asistencia(
-          id: 0,
-          grupoId: widget.grupoId,
+          id: alumno.asistenciaId ?? 0,
+          grupoId: _grupoSeleccionado!.id,
           alumnoId: alumno.id,
-          fecha: fechaSeleccionada,
-          estado: estado,
+          fecha: _fechaSeleccionada,
+          estado: alumno.asistenciaEstado ?? 'Pendiente', // CORRECCIÓN AQUÍ
+          observaciones: null,
           fechaCreacion: DateTime.now(),
         );
       }).toList();
 
-      await ApiService.registrarAsistenciasLote(asistenciasCompletas);
+      await ApiService.registrarAsistenciasLote(asistencias);
+
+      setState(() {
+        _cargando = false;
+      });
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -168,332 +182,305 @@ class _AsistenciasScreenState extends State<AsistenciasScreen> {
         ),
       );
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error al guardar asistencias: $e'),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } finally {
       setState(() {
-        isSaving = false;
+        _cargando = false;
       });
-    }
-  }
-
-  Color _obtenerColorEstado(String estado) {
-    switch (estado) {
-      case 'Presente':
-        return Colors.green;
-      case 'Ausente':
-        return Colors.red;
-      case 'Justificado':
-        return Colors.orange;
-      default:
-        return Colors.grey;
-    }
-  }
-
-  IconData _obtenerIconoEstado(String estado) {
-    switch (estado) {
-      case 'Presente':
-        return Icons.check_circle;
-      case 'Ausente':
-        return Icons.cancel;
-      case 'Justificado':
-        return Icons.warning;
-      default:
-        return Icons.help;
+      _mostrarError('Error al guardar asistencias: $e');
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
       appBar: AppBar(
         title: Text(
-          'Asistencias - ${widget.nombreGrupo}',
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-          ),
+          widget.nombreGrupo != null 
+            ? 'Asistencia - ${widget.nombreGrupo}'
+            : 'Tomar Asistencia',
         ),
-        backgroundColor: const Color(0xFF667eea),
-        elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
-        actions: [
-          if (!isLoading && alumnos.isNotEmpty)
-            IconButton(
-              icon: const Icon(Icons.save_rounded),
-              onPressed: isSaving ? null : _guardarTodasAsistencias,
-              tooltip: 'Guardar todas las asistencias',
-            ),
-          IconButton(
-            icon: const Icon(Icons.refresh_rounded),
-            onPressed: isLoading ? null : _cargarDatos,
-            tooltip: 'Actualizar',
-          ),
-        ],
+        backgroundColor: Colors.orange,
+        foregroundColor: Colors.white,
       ),
-      body: isLoading
-          ? const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF667eea)),
-                  ),
-                  SizedBox(height: 16),
-                  Text(
-                    'Cargando asistencias...',
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 16,
-                    ),
-                  ),
-                ],
-              ),
-            )
-          : error.isNotEmpty
-              ? Center(
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.grupoId == null) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(
-                        Icons.error_outline_rounded,
-                        size: 64,
-                        color: Colors.grey[400],
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'Error al cargar asistencias',
+                      const Text(
+                        'Seleccionar Grupo',
                         style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.grey[600],
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        error,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.grey[500],
-                        ),
+                      DropdownButton<Grupo>(
+                        value: _grupoSeleccionado,
+                        isExpanded: true,
+                        hint: const Text('Selecciona un grupo'),
+                        items: _grupos.map((Grupo grupo) {
+                          return DropdownMenuItem<Grupo>(
+                            value: grupo,
+                            child: Text(
+                              '${grupo.nombreGrupo} - ${grupo.grado} ${grupo.turno}',
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (Grupo? nuevoGrupo) {
+                          setState(() {
+                            _grupoSeleccionado = nuevoGrupo;
+                            _asistenciasCargadas = false;
+                          });
+                          if (nuevoGrupo != null) {
+                            _cargarAlumnos();
+                          }
+                        },
                       ),
-                      const SizedBox(height: 20),
-                      ElevatedButton.icon(
-                        icon: const Icon(Icons.refresh_rounded),
-                        label: const Text('Reintentar'),
-                        onPressed: _cargarDatos,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF667eea),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Row(
+                  children: [
+                    const Text(
+                      'Fecha:',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Text(
+                      DateFormat('dd/MM/yyyy').format(_fechaSeleccionada),
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      icon: const Icon(Icons.calendar_today),
+                      onPressed: _seleccionarFecha,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            if (widget.grupoId != null && _grupoSeleccionado != null)
+              Card(
+                color: Colors.orange[50],
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Row(
+                    children: [
+                      Icon(Icons.group, color: Colors.orange[700]),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Grupo: ${_grupoSeleccionado!.nombreGrupo} - ${_grupoSeleccionado!.grado} ${_grupoSeleccionado!.turno}',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.orange[800],
                           ),
                         ),
                       ),
                     ],
                   ),
-                )
-              : alumnos.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.people_outline_rounded,
-                            size: 80,
-                            color: Colors.grey[300],
-                          ),
-                          const SizedBox(height: 16),
-                          const Text(
-                            'No hay alumnos en este grupo',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.grey,
+                ),
+              ),
+
+            if (widget.grupoId != null && _grupoSeleccionado != null)
+              const SizedBox(height: 16),
+
+            if (_grupoSeleccionado != null && _asistenciasCargadas)
+              Expanded(
+                child: Card(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Row(
+                          children: [
+                            const Text(
+                              'Lista de Alumnos',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Registra alumnos para poder tomar asistencia',
-                            style: TextStyle(
-                              color: Colors.grey[500],
+                            const Spacer(),
+                            Text(
+                              'Total: ${_alumnos.length}',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey,
+                              ),
                             ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    )
-                  : Column(
-                      children: [
-                        // Selector de fecha
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          color: Colors.white,
-                          child: Row(
-                            children: [
-                              const Icon(Icons.calendar_today_rounded, color: Colors.blue),
-                              const SizedBox(width: 12),
-                              const Text(
-                                'Fecha:',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 16,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  '${fechaSeleccionada.day}/${fechaSeleccionada.month}/${fechaSeleccionada.year}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.edit_calendar_rounded),
-                                onPressed: _seleccionarFecha,
-                                tooltip: 'Cambiar fecha',
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        
-                        // Resumen
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          margin: const EdgeInsets.symmetric(horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: Colors.blue[50],
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.blue[100]!),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              _buildResumenItem('Total', alumnos.length, Colors.blue),
-                              _buildResumenItem('Presentes', 
-                                asistencias.where((a) => a.estado == 'Presente').length, 
-                                Colors.green
-                              ),
-                              _buildResumenItem('Ausentes', 
-                                asistencias.where((a) => a.estado == 'Ausente').length, 
-                                Colors.red
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        
-                        // Lista de alumnos
-                        Expanded(
-                          child: ListView.builder(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            itemCount: alumnos.length,
-                            itemBuilder: (context, index) {
-                              final alumno = alumnos[index];
-                              final estado = _obtenerEstadoAlumno(alumno.id);
-                              
-                              return Card(
-                                margin: const EdgeInsets.only(bottom: 8),
-                                child: ListTile(
-                                  leading: CircleAvatar(
-                                    backgroundColor: _obtenerColorEstado(estado).withOpacity(0.1),
-                                    child: Icon(
-                                      _obtenerIconoEstado(estado),
-                                      color: _obtenerColorEstado(estado),
-                                    ),
-                                  ),
-                                  title: Text(alumno.nombreCompleto),
-                                  subtitle: alumno.matricula != null 
-                                      ? Text('Matrícula: ${alumno.matricula}')
-                                      : null,
-                                  trailing: PopupMenuButton<String>(
-                                    onSelected: (nuevoEstado) {
-                                      _cambiarEstadoAlumno(alumno.id, nuevoEstado);
+                      Expanded(
+                        child: _cargando
+                            ? const Center(child: CircularProgressIndicator())
+                            : _alumnos.isEmpty
+                                ? const Center(
+                                    child: Text('No hay alumnos en este grupo'),
+                                  )
+                                : ListView.builder(
+                                    itemCount: _alumnos.length,
+                                    itemBuilder: (context, index) {
+                                      final alumno = _alumnos[index];
+                                      return _buildAlumnoItem(alumno, index);
                                     },
-                                    itemBuilder: (BuildContext context) => [
-                                      PopupMenuItem(
-                                        value: 'Presente',
-                                        child: Row(
-                                          children: const [
-                                            Icon(Icons.check_circle, color: Colors.green),
-                                            SizedBox(width: 8),
-                                            Text('Presente'),
-                                          ],
-                                        ),
-                                      ),
-                                      PopupMenuItem(
-                                        value: 'Ausente',
-                                        child: Row(
-                                          children: const [
-                                            Icon(Icons.cancel, color: Colors.red),
-                                            SizedBox(width: 8),
-                                            Text('Ausente'),
-                                          ],
-                                        ),
-                                      ),
-                                      PopupMenuItem(
-                                        value: 'Justificado',
-                                        child: Row(
-                                          children: const [
-                                            Icon(Icons.warning, color: Colors.orange),
-                                            SizedBox(width: 8),
-                                            Text('Justificado'),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                                      decoration: BoxDecoration(
-                                        color: _obtenerColorEstado(estado).withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(color: _obtenerColorEstado(estado)),
-                                      ),
-                                      child: Text(
-                                        estado,
-                                        style: TextStyle(
-                                          color: _obtenerColorEstado(estado),
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ),
                                   ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+            if (_grupoSeleccionado != null && _asistenciasCargadas && _alumnos.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 16.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    onPressed: _cargando ? null : _guardarAsistencias,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                      foregroundColor: Colors.white,
                     ),
+                    child: _cargando
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          )
+                        : const Text(
+                            'Guardar Asistencias',
+                            style: TextStyle(fontSize: 16),
+                          ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _buildResumenItem(String titulo, int cantidad, Color color) {
-    return Column(
-      children: [
-        Text(
-          cantidad.toString(),
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: color,
+  Widget _buildAlumnoItem(Alumno alumno, int index) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    alumno.nombreCompleto,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  if (alumno.matricula != null)
+                    Text(
+                      'Matrícula: ${alumno.matricula}',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+
+            Row(
+              children: [
+                _buildBotonAsistencia(
+                  'Presente',
+                  'P',
+                  Colors.green,
+                  alumno.asistenciaEstado == 'Presente',
+                  index,
+                ),
+                const SizedBox(width: 8),
+                
+                _buildBotonAsistencia(
+                  'Ausente',
+                  'A',
+                  Colors.red,
+                  alumno.asistenciaEstado == 'Ausente',
+                  index,
+                ),
+                const SizedBox(width: 8),
+                
+                _buildBotonAsistencia(
+                  'Justificado',
+                  'J',
+                  Colors.orange,
+                  alumno.asistenciaEstado == 'Justificado',
+                  index,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBotonAsistencia(String tooltip, String texto, Color color, bool seleccionado, int index) {
+    return Tooltip(
+      message: tooltip,
+      child: GestureDetector(
+        onTap: () => _cambiarEstadoAsistencia(index, tooltip),
+        child: Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: seleccionado ? color : Colors.transparent,
+            border: Border.all(color: color),
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Center(
+            child: Text(
+              texto,
+              style: TextStyle(
+                color: seleccionado ? Colors.white : color,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
           ),
         ),
-        Text(
-          titulo,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

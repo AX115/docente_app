@@ -39,7 +39,6 @@ class Asistencia {
     };
   }
 
-  // AÑADIR ESTE MÉTODO copyWith
   Asistencia copyWith({
     int? id,
     int? grupoId,

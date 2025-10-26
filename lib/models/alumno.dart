@@ -7,6 +7,10 @@ class Alumno {
   final bool activo;
   final DateTime fechaCreacion;
 
+  // Propiedades temporales para la asistencia
+  String? asistenciaEstado;
+  int? asistenciaId;
+
   Alumno({
     required this.id,
     required this.nombre,
@@ -15,6 +19,8 @@ class Alumno {
     required this.grupoId,
     required this.activo,
     required this.fechaCreacion,
+    this.asistenciaEstado,
+    this.asistenciaId,
   });
 
   factory Alumno.fromJson(Map<String, dynamic> json) {

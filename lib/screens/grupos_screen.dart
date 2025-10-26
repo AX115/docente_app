@@ -1,3 +1,4 @@
+import 'package:docente_app/screens/asistencias_screen.dart';
 import 'package:flutter/material.dart';
 import '../models/grupo.dart';
 import '../services/api_service.dart';
@@ -287,6 +288,22 @@ class _GruposScreenState extends State<GruposScreen> {
                   context,
                   MaterialPageRoute(
                     builder: (context) => TareasScreen(grupoId: grupo.id),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.people_alt, color: Colors.green),
+              title: const Text('Tomar Asistencia'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AsistenciaScreen(
+                      grupoId: grupo.id,
+                      nombreGrupo: grupo.nombreGrupo,
+                    ),
                   ),
                 );
               },

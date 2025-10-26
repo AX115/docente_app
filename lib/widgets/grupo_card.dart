@@ -4,13 +4,13 @@ import '../models/grupo.dart';
 class GrupoCard extends StatelessWidget {
   final Grupo grupo;
   final VoidCallback onTap;
-  final VoidCallback? onLongPress; // Nuevo parámetro
+  final VoidCallback? onLongPress;
 
   const GrupoCard({
     super.key,
     required this.grupo,
     required this.onTap,
-    this.onLongPress, // Nuevo parámetro opcional
+    this.onLongPress,
   });
 
   @override
@@ -23,7 +23,7 @@ class GrupoCard extends StatelessWidget {
       ),
       child: InkWell(
         onTap: onTap,
-        onLongPress: onLongPress, // Agregar esta línea
+        onLongPress: onLongPress,
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(20),

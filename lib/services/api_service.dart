@@ -180,60 +180,60 @@ class ApiService {
   }
 
   // GET: Obtener alumnos por grupo
-static Future<List<Alumno>> getAlumnosPorGrupo(int grupoId) async {
-  final response = await http.get(
-    Uri.parse('$baseUrl/asistencias/alumnos/grupo/$grupoId'),
-    headers: headers,
-  );
+  static Future<List<Alumno>> getAlumnosPorGrupo(int grupoId) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/asistencias/alumnos/grupo/$grupoId'),
+      headers: headers,
+    );
 
-  if (response.statusCode == 200) {
-    final List<dynamic> jsonData = json.decode(response.body);
-    return jsonData.map((json) => Alumno.fromJson(json)).toList();
-  } else {
-    throw Exception('Error al cargar alumnos: ${response.statusCode}');
+    if (response.statusCode == 200) {
+      final List<dynamic> jsonData = json.decode(response.body);
+      return jsonData.map((json) => Alumno.fromJson(json)).toList();
+    } else {
+      throw Exception('Error al cargar alumnos: ${response.statusCode}');
+    }
   }
-}
 
-// GET: Obtener asistencias por grupo y fecha
-static Future<List<Asistencia>> getAsistenciasPorGrupoYFecha(int grupoId, DateTime fecha) async {
-  final response = await http.get(
-    Uri.parse('$baseUrl/asistencias/grupo/$grupoId?fecha=${fecha.toIso8601String()}'),
-    headers: headers,
-  );
+  // GET: Obtener asistencias por grupo y fecha
+  static Future<List<Asistencia>> getAsistenciasPorGrupoYFecha(int grupoId, DateTime fecha) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/asistencias/grupo/$grupoId?fecha=${fecha.toIso8601String()}'),
+      headers: headers,
+    );
 
-  if (response.statusCode == 200) {
-    final List<dynamic> jsonData = json.decode(response.body);
-    return jsonData.map((json) => Asistencia.fromJson(json)).toList();
-  } else {
-    throw Exception('Error al cargar asistencias: ${response.statusCode}');
+    if (response.statusCode == 200) {
+      final List<dynamic> jsonData = json.decode(response.body);
+      return jsonData.map((json) => Asistencia.fromJson(json)).toList();
+    } else {
+      throw Exception('Error al cargar asistencias: ${response.statusCode}');
+    }
   }
-}
 
-// POST: Registrar asistencia individual
-static Future<Asistencia> registrarAsistencia(Asistencia asistencia) async {
-  final response = await http.post(
-    Uri.parse('$baseUrl/asistencias'),
-    headers: headers,
-    body: json.encode(asistencia.toJson()),
-  );
+  // POST: Registrar asistencia individual
+  static Future<Asistencia> registrarAsistencia(Asistencia asistencia) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/asistencias'),
+      headers: headers,
+      body: json.encode(asistencia.toJson()),
+    );
 
-  if (response.statusCode == 200) {
-    return Asistencia.fromJson(json.decode(response.body));
-  } else {
-    throw Exception('Error al registrar asistencia: ${response.statusCode}');
+    if (response.statusCode == 200) {
+      return Asistencia.fromJson(json.decode(response.body));
+    } else {
+      throw Exception('Error al registrar asistencia: ${response.statusCode}');
+    }
   }
-}
 
-// POST: Registrar asistencias en lote
-static Future<void> registrarAsistenciasLote(List<Asistencia> asistencias) async {
-  final response = await http.post(
-    Uri.parse('$baseUrl/asistencias/lote'),
-    headers: headers,
-    body: json.encode(asistencias.map((a) => a.toJson()).toList()),
-  );
+  // POST: Registrar asistencias en lote
+  static Future<void> registrarAsistenciasLote(List<Asistencia> asistencias) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/asistencias/lote'),
+      headers: headers,
+      body: json.encode(asistencias.map((a) => a.toJson()).toList()),
+    );
 
-  if (response.statusCode != 200) {
-    throw Exception('Error al registrar asistencias: ${response.statusCode}');
+    if (response.statusCode != 200) {
+      throw Exception('Error al registrar asistencias: ${response.statusCode}');
+    }
   }
-}
 }
