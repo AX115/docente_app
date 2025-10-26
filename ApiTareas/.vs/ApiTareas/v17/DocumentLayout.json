@@ -3,24 +3,24 @@
   "WorkspaceRootPath": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\controllers\\gruposcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\gruposcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\models\\asistencia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\asistencia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\controllers\\asistenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\asistenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\models\\tarea.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\tarea.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\models\\grupos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\grupos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\models\\alumno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\alumno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -42,7 +42,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -66,27 +66,39 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Grupos.cs",
-              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Grupos.cs",
-              "RelativeDocumentMoniker": "ApiTareas\\Models\\Grupos.cs",
-              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Grupos.cs",
-              "RelativeToolTip": "ApiTareas\\Models\\Grupos.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "Alumno.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Alumno.cs",
+              "RelativeDocumentMoniker": "ApiTareas\\Models\\Alumno.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Alumno.cs",
+              "RelativeToolTip": "ApiTareas\\Models\\Alumno.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-19T06:46:47.145Z"
+              "WhenOpened": "2025-10-26T01:44:55.923Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AsistenciaController.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\AsistenciaController.cs",
+              "RelativeDocumentMoniker": "ApiTareas\\Controllers\\AsistenciaController.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\AsistenciaController.cs",
+              "RelativeToolTip": "ApiTareas\\Controllers\\AsistenciaController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwF8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T01:31:10.426Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "GruposController.cs",
-              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\GruposController.cs",
-              "RelativeDocumentMoniker": "ApiTareas\\Controllers\\GruposController.cs",
-              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\GruposController.cs",
-              "RelativeToolTip": "ApiTareas\\Controllers\\GruposController.cs",
-              "ViewState": "AgIAAEAAAAAAAAAAAAAcwAUAAAAAAAAAAAAAAA==",
+              "Title": "Asistencia.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Asistencia.cs",
+              "RelativeDocumentMoniker": "ApiTareas\\Models\\Asistencia.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Asistencia.cs",
+              "RelativeToolTip": "ApiTareas\\Models\\Asistencia.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-19T06:45:51.732Z",
+              "WhenOpened": "2025-10-26T01:30:33.342Z",
               "EditorCaption": ""
             },
             {
@@ -103,18 +115,6 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Tarea.cs",
-              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Tarea.cs",
-              "RelativeDocumentMoniker": "ApiTareas\\Models\\Tarea.cs",
-              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Tarea.cs",
-              "RelativeToolTip": "ApiTareas\\Models\\Tarea.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T23:10:35.099Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 5,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\appsettings.json",
@@ -127,7 +127,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "TareasController.cs",
               "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\TareasController.cs",
               "RelativeDocumentMoniker": "ApiTareas\\Controllers\\TareasController.cs",
@@ -135,18 +135,17 @@
               "RelativeToolTip": "ApiTareas\\Controllers\\TareasController.cs",
               "ViewState": "AgIAACwAAAAAAAAAAAAYwE0AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T23:25:44.44Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-18T23:25:44.44Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "ApiTareas\\Data\\AppDbContext.cs",
               "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Data\\AppDbContext.cs",
               "RelativeToolTip": "ApiTareas\\Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-18T23:12:55.78Z"
             },

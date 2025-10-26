@@ -1,37 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\",
+  "WorkspaceRootPath": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\models\\asistencia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\asistencia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\models\\tarea.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\tarea.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\controllers\\asistenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\asistenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\controllers\\gruposcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\gruposcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\models\\alumno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\alumno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\models\\grupos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\models\\grupos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\controllers\\tareascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\users\\felix\\onedrive\\documentos\\practicas\\microsoft learn maui\\apitareas\\apitareas\\apitareas.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|c:\\uni\\programacion movil\\proyectos\\docente_app\\apitareas\\apitareas\\apitareas.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{E0D8899B-8552-4250-B25C-1336EE1BEB49}|ApiTareas\\ApiTareas.csproj|solutionrelative:apitareas\\apitareas.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
@@ -42,39 +42,74 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 7,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Grupos.cs",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Models\\Grupos.cs",
-              "RelativeDocumentMoniker": "ApiTareas\\Models\\Grupos.cs",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Models\\Grupos.cs",
-              "RelativeToolTip": "ApiTareas\\Models\\Grupos.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-19T06:46:47.145Z"
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "GruposController.cs",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Controllers\\GruposController.cs",
-              "RelativeDocumentMoniker": "ApiTareas\\Controllers\\GruposController.cs",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Controllers\\GruposController.cs",
-              "RelativeToolTip": "ApiTareas\\Controllers\\GruposController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Title": "Alumno.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Alumno.cs",
+              "RelativeDocumentMoniker": "ApiTareas\\Models\\Alumno.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Alumno.cs",
+              "RelativeToolTip": "ApiTareas\\Models\\Alumno.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-19T06:45:51.732Z"
+              "WhenOpened": "2025-10-26T01:44:55.923Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AsistenciaController.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\AsistenciaController.cs",
+              "RelativeDocumentMoniker": "ApiTareas\\Controllers\\AsistenciaController.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\AsistenciaController.cs",
+              "RelativeToolTip": "ApiTareas\\Controllers\\AsistenciaController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwF8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T01:31:10.426Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Asistencia.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Asistencia.cs",
+              "RelativeDocumentMoniker": "ApiTareas\\Models\\Asistencia.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Models\\Asistencia.cs",
+              "RelativeToolTip": "ApiTareas\\Models\\Asistencia.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T01:30:33.342Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Program.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Program.cs",
               "RelativeDocumentMoniker": "ApiTareas\\Program.cs",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Program.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Program.cs",
               "RelativeToolTip": "ApiTareas\\Program.cs",
               "ViewState": "AgIAAA8AAAAAAAAAAAAAABwAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -82,23 +117,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Tarea.cs",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Models\\Tarea.cs",
-              "RelativeDocumentMoniker": "ApiTareas\\Models\\Tarea.cs",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Models\\Tarea.cs",
-              "RelativeToolTip": "ApiTareas\\Models\\Tarea.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T23:10:35.099Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 5,
               "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\appsettings.json",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\appsettings.json",
               "RelativeDocumentMoniker": "ApiTareas\\appsettings.json",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\appsettings.json",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\appsettings.json",
               "RelativeToolTip": "ApiTareas\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
@@ -106,36 +129,36 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "TareasController.cs",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Controllers\\TareasController.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\TareasController.cs",
               "RelativeDocumentMoniker": "ApiTareas\\Controllers\\TareasController.cs",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Controllers\\TareasController.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Controllers\\TareasController.cs",
               "RelativeToolTip": "ApiTareas\\Controllers\\TareasController.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAAAkwE0AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAACwAAAAAAAAAAAAYwE0AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T23:25:44.44Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-18T23:25:44.44Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "AppDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Data\\AppDbContext.cs",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "ApiTareas\\Data\\AppDbContext.cs",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\Data\\AppDbContext.cs",
               "RelativeToolTip": "ApiTareas\\Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T23:12:55.78Z"
+              "WhenOpened": "2025-10-18T23:12:55.78Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
               "Title": "ApiTareas.csproj",
-              "DocumentMoniker": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
+              "DocumentMoniker": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
               "RelativeDocumentMoniker": "ApiTareas\\ApiTareas.csproj",
-              "ToolTip": "C:\\Users\\Felix\\OneDrive\\Documentos\\practicas\\microsoft learn maui\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
+              "ToolTip": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
               "RelativeToolTip": "ApiTareas\\ApiTareas.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
