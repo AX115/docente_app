@@ -1,5 +1,74 @@
 [
   {
+    "ContainingType": "ApiTareas.Controllers.AsistenciasController",
+    "Method": "RegistrarAsistencia",
+    "RelativePath": "api/Asistencias",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "asistencia",
+        "Type": "ApiTareas.Models.Asistencia",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AsistenciasController",
+    "Method": "ObtenerAlumnosPorGrupo",
+    "RelativePath": "api/Asistencias/alumnos/grupo/{grupoId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "grupoId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AsistenciasController",
+    "Method": "ObtenerAsistenciasPorGrupoYFecha",
+    "RelativePath": "api/Asistencias/grupo/{grupoId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "grupoId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "fecha",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AsistenciasController",
+    "Method": "RegistrarAsistenciasLote",
+    "RelativePath": "api/Asistencias/lote",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "asistencias",
+        "Type": "System.Collections.Generic.List\u00601[[ApiTareas.Models.Asistencia, ApiTareas, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "ApiTareas.Controllers.GruposController",
     "Method": "ObtenerGrupos",
     "RelativePath": "api/Grupos",
