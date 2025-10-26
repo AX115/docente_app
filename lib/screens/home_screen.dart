@@ -8,7 +8,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('🚀 HomeScreen construido'); // DEBUG
+    print('🚀 HomeScreen construido');
     
     return Scaffold(
       backgroundColor: Colors.grey[50],
@@ -22,9 +22,9 @@ class HomeScreen extends StatelessWidget {
               _buildHeader(),
               const SizedBox(height: 48.0),
               
-              // Tarjetas de opciones - CORREGIDO
+              // Tarjetas de opciones
               Expanded(
-                child: SingleChildScrollView( // ← AGREGADO
+                child: SingleChildScrollView(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -71,7 +71,7 @@ class HomeScreen extends StatelessWidget {
                       
                       const SizedBox(height: 24.0),
                       
-                      // Tarjeta Asistencia - AHORA SÍ DEBERÍA APARECER
+                      // Tarjeta Asistencia
                       _buildOptionCard(
                         context: context,
                         title: 'Tomar Asistencia',
@@ -84,7 +84,7 @@ class HomeScreen extends StatelessWidget {
                           end: Alignment.bottomRight,
                         ),
                         onTap: () {
-                          print('DEBUG: Navegando a AsistenciaScreen'); // DEBUG
+                          print('DEBUG: Navegando a AsistenciaScreen');
                           Navigator.push(
                             context,
                             MaterialPageRoute(builder: (context) => const AsistenciaScreen()),
@@ -106,8 +106,7 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
-  // Los métodos _buildHeader, _buildOptionCard y _buildFooter permanecen igual
+  
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
