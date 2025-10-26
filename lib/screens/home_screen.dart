@@ -8,6 +8,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('🚀 HomeScreen construido'); // DEBUG
+    
     return Scaffold(
       backgroundColor: Colors.grey[50],
       body: SafeArea(
@@ -20,80 +22,82 @@ class HomeScreen extends StatelessWidget {
               _buildHeader(),
               const SizedBox(height: 48.0),
               
-              // Tarjetas de opciones
+              // Tarjetas de opciones - CORREGIDO
               Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Tarjeta Grupos
-                    _buildOptionCard(
-                      context: context,
-                      title: 'Grupos',
-                      subtitle: 'Gestiona tus grupos de estudiantes',
-                      icon: Icons.group_rounded,
-                      iconColor: Colors.blue,
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF667eea), Color(0xFF764ba2)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                child: SingleChildScrollView( // ← AGREGADO
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Tarjeta Grupos
+                      _buildOptionCard(
+                        context: context,
+                        title: 'Grupos',
+                        subtitle: 'Gestiona tus grupos de estudiantes',
+                        icon: Icons.group_rounded,
+                        iconColor: Colors.blue,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF667eea), Color(0xFF764ba2)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const GruposScreen()),
+                          );
+                        },
                       ),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const GruposScreen()),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 24.0),
-                    
-                    // Tarjeta Tareas
-                    _buildOptionCard(
-                      context: context,
-                      title: 'Todas las Tareas',
-                      subtitle: 'Revisa todas las tareas asignadas',
-                      icon: Icons.assignment_turned_in_rounded,
-                      iconColor: Colors.green,
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF11998e), Color(0xFF38ef7d)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                      const SizedBox(height: 24.0),
+                      
+                      // Tarjeta Tareas
+                      _buildOptionCard(
+                        context: context,
+                        title: 'Todas las Tareas',
+                        subtitle: 'Revisa todas las tareas asignadas',
+                        icon: Icons.assignment_turned_in_rounded,
+                        iconColor: Colors.green,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF11998e), Color(0xFF38ef7d)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const TareasScreen()),
+                          );
+                        },
                       ),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const TareasScreen()),
-                        );
-                      },
-                    ),
-                    
-                    const SizedBox(height: 24.0), // AÑADE ESTE ESPACIADO
-                    
-                    // NUEVA Tarjeta Asistencia
-                    _buildOptionCard(
-                      context: context,
-                      title: 'Tomar Asistencia',
-                      subtitle: 'Registra asistencia de estudiantes',
-                      icon: Icons.assignment_ind_rounded,
-                      iconColor: Colors.orange,
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFf46b45), Color(0xFFeea849)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                      
+                      const SizedBox(height: 24.0),
+                      
+                      // Tarjeta Asistencia - AHORA SÍ DEBERÍA APARECER
+                      _buildOptionCard(
+                        context: context,
+                        title: 'Tomar Asistencia',
+                        subtitle: 'Registra asistencia de estudiantes',
+                        icon: Icons.assignment_ind_rounded,
+                        iconColor: Colors.orange,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFf46b45), Color(0xFFeea849)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        onTap: () {
+                          print('DEBUG: Navegando a AsistenciaScreen'); // DEBUG
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const AsistenciaScreen()),
+                          );
+                        },
                       ),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const AsistenciaScreen()),
-                        );
-                      },
-                    ),
-                    
-                    // Espaciador flexible
-                    const Spacer(),
-                    
-                    // Footer
-                    _buildFooter(),
-                  ],
+                      
+                      const SizedBox(height: 40.0), // Espacio antes del footer
+                      
+                      // Footer
+                      _buildFooter(),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -103,7 +107,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Los métodos _buildHeader, _buildOptionCard y _buildFooter permanecen igual...
+  // Los métodos _buildHeader, _buildOptionCard y _buildFooter permanecen igual
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

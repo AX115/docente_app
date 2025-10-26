@@ -7,6 +7,13 @@ class Asistencia {
   final String? observaciones;
   final DateTime fechaCreacion;
 
+  String get nombreGrupo => 'Grupo $grupoId'; // O obtener del grupo real
+  String get horaRegistro => '${fecha.hour}:${fecha.minute.toString().padLeft(2, '0')}';
+  bool get registroCompleto => estado != 'Pendiente';
+
+  int get asistencias => estado == 'Presente' ? 1 : 0;
+  int get faltas => estado == 'Ausente' ? 1 : 0;
+
   Asistencia({
     required this.id,
     required this.grupoId,
