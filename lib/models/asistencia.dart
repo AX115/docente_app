@@ -1,68 +1,41 @@
 class Asistencia {
   final int id;
-  final int grupoId;
-  final int alumnoId;
+  final int grupo_id;
+  final int alumno_id;
   final DateTime fecha;
-  final String estado;
+  final String estado; // presente, ausente, justificado, tardanza
   final String? observaciones;
-  final DateTime fechaCreacion;
-
-  String get nombreGrupo => 'Grupo $grupoId'; // O obtener del grupo real
-  String get horaRegistro => '${fecha.hour}:${fecha.minute.toString().padLeft(2, '0')}';
-  bool get registroCompleto => estado != 'Pendiente';
-
-  int get asistencias => estado == 'Presente' ? 1 : 0;
-  int get faltas => estado == 'Ausente' ? 1 : 0;
+  final DateTime fecha_registro; // Cambiado de fechaCreacion
 
   Asistencia({
     required this.id,
-    required this.grupoId,
-    required this.alumnoId,
+    required this.grupo_id,
+    required this.alumno_id,
     required this.fecha,
     required this.estado,
     this.observaciones,
-    required this.fechaCreacion,
+    required this.fecha_registro,
   });
 
   factory Asistencia.fromJson(Map<String, dynamic> json) {
     return Asistencia(
       id: json['id'],
-      grupoId: json['grupo_id'],
-      alumnoId: json['alumno_id'],
+      grupo_id: json['grupo_id'],
+      alumno_id: json['alumno_id'],
       fecha: DateTime.parse(json['fecha']),
       estado: json['estado'],
       observaciones: json['observaciones'],
-      fechaCreacion: DateTime.parse(json['fecha_creacion']),
+      fecha_registro: DateTime.parse(json['fecha_registro']), // Asegúrate que coincida con tu API
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'grupo_id': grupoId,
-      'alumno_id': alumnoId,
+      'grupo_id': grupo_id,
+      'alumno_id': alumno_id,
       'fecha': fecha.toIso8601String(),
       'estado': estado,
       'observaciones': observaciones,
     };
-  }
-
-  Asistencia copyWith({
-    int? id,
-    int? grupoId,
-    int? alumnoId,
-    DateTime? fecha,
-    String? estado,
-    String? observaciones,
-    DateTime? fechaCreacion,
-  }) {
-    return Asistencia(
-      id: id ?? this.id,
-      grupoId: grupoId ?? this.grupoId,
-      alumnoId: alumnoId ?? this.alumnoId,
-      fecha: fecha ?? this.fecha,
-      estado: estado ?? this.estado,
-      observaciones: observaciones ?? this.observaciones,
-      fechaCreacion: fechaCreacion ?? this.fechaCreacion,
-    );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'grupos_screen.dart';
 import 'tareas_screen.dart';
-import '../screens/asistencias_screen.dart';
+import 'asistencias_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -269,7 +269,7 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Text(
-              'Sistema Académico v1.0',
+              'Sistema Académico v2.0',
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.grey[500],

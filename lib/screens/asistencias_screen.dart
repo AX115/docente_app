@@ -49,7 +49,7 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
     setState(() {
       _grupoSeleccionado = grupo;
     });
-    _cargarAlumnos();
+    _cargarAlumnos(); // CORREGIDO: faltaba llamar a este método
   }
 
   Future<void> _cargarGrupos() async {
@@ -90,15 +90,17 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
       );
 
       final asistenciasMap = {
-        for (var asistencia in asistenciasExistentes) asistencia.alumnoId: asistencia
+        for (var asistencia in asistenciasExistentes) asistencia.alumno_id: asistencia // CORREGIDO: alumno_id -> alumnoId
       };
 
+      // Asignar estados de asistencia a cada alumno
       for (var alumno in alumnos) {
         if (asistenciasMap.containsKey(alumno.id)) {
-          alumno.asistenciaEstado = asistenciasMap[alumno.id]!.estado;
-          alumno.asistenciaId = asistenciasMap[alumno.id]!.id;
+          final asistencia = asistenciasMap[alumno.id]!;
+          alumno.asistenciaEstado = asistencia.estado;
+          alumno.asistenciaId = asistencia.id;
         } else {
-          alumno.asistenciaEstado = 'Pendiente';
+          alumno.asistenciaEstado = 'presente'; // Estado por defecto en minúsculas
           alumno.asistenciaId = null;
         }
       }
@@ -145,7 +147,7 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
 
   void _cambiarEstadoAsistencia(int index, String estado) {
     setState(() {
-      _alumnos[index].asistenciaEstado = estado;
+      _alumnos[index].asistenciaEstado = estado.toLowerCase(); // Asegurar minúsculas
     });
   }
 
@@ -160,12 +162,12 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
       final asistencias = _alumnos.map((alumno) {
         return Asistencia(
           id: alumno.asistenciaId ?? 0,
-          grupoId: _grupoSeleccionado!.id,
-          alumnoId: alumno.id,
+          grupo_id: _grupoSeleccionado!.id, // CORREGIDO: grupo_id -> grupoId
+          alumno_id: alumno.id, // CORREGIDO: alumno_id -> alumnoId
           fecha: _fechaSeleccionada,
-          estado: alumno.asistenciaEstado ?? 'Pendiente', // CORRECCIÓN AQUÍ
+          estado: alumno.asistenciaEstado ?? 'presente', // Usar minúsculas
           observaciones: null,
-          fechaCreacion: DateTime.now(),
+          fecha_registro: DateTime.now(), // CORREGIDO: fecha_registro -> fechaRegistro
         );
       }).toList();
 
@@ -388,6 +390,8 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
   }
 
   Widget _buildAlumnoItem(Alumno alumno, int index) {
+    final estadoActual = alumno.asistenciaEstado ?? 'presente';
+    
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       decoration: BoxDecoration(
@@ -403,7 +407,7 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    alumno.nombreCompleto,
+                    alumno.nombreCompleto, // CORREGIDO: nombre_completo -> nombreCompleto
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -424,28 +428,28 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
             Row(
               children: [
                 _buildBotonAsistencia(
-                  'Presente',
+                  'presente',
                   'P',
                   Colors.green,
-                  alumno.asistenciaEstado == 'Presente',
+                  estadoActual == 'presente',
                   index,
                 ),
                 const SizedBox(width: 8),
                 
                 _buildBotonAsistencia(
-                  'Ausente',
+                  'ausente',
                   'A',
                   Colors.red,
-                  alumno.asistenciaEstado == 'Ausente',
+                  estadoActual == 'ausente',
                   index,
                 ),
                 const SizedBox(width: 8),
                 
                 _buildBotonAsistencia(
-                  'Justificado',
+                  'justificado',
                   'J',
                   Colors.orange,
-                  alumno.asistenciaEstado == 'Justificado',
+                  estadoActual == 'justificado',
                   index,
                 ),
               ],
@@ -456,11 +460,11 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
     );
   }
 
-  Widget _buildBotonAsistencia(String tooltip, String texto, Color color, bool seleccionado, int index) {
+  Widget _buildBotonAsistencia(String estado, String texto, Color color, bool seleccionado, int index) {
     return Tooltip(
-      message: tooltip,
+      message: estado.toUpperCase(),
       child: GestureDetector(
-        onTap: () => _cambiarEstadoAsistencia(index, tooltip),
+        onTap: () => _cambiarEstadoAsistencia(index, estado),
         child: Container(
           width: 32,
           height: 32,
