@@ -3,18 +3,18 @@ import '../models/asistencia.dart';
 
 class AsistenciaCard extends StatelessWidget {
   final Asistencia asistencia;
-  final String nombreGrupo; // AGREGADO: Necesitamos el nombre del grupo
-  final int totalAlumnos;   // AGREGADO: Para mostrar estadísticas
-  final int alumnosPresentes; // AGREGADO: Para mostrar estadísticas
+  final String nombreGrupo;
+  final int totalAlumnos;
+  final int alumnosPresentes;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
   const AsistenciaCard({
     super.key,
     required this.asistencia,
-    required this.nombreGrupo, // AGREGADO
-    required this.totalAlumnos, // AGREGADO
-    required this.alumnosPresentes, // AGREGADO
+    required this.nombreGrupo,
+    required this.totalAlumnos,
+    required this.alumnosPresentes,
     required this.onTap,
     this.onLongPress,
   });

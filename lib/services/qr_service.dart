@@ -2,10 +2,10 @@
 import 'package:flutter/services.dart';
 
 class QRService {
-  // Simula el escaneo de QR (en una app real usarías qr_code_scanner)
+  // Simula el escaneo de QR (en una app real usarías mobile_scanner)
   static Future<String?> scanQR() async {
     try {
-      // En una implementación real, aquí integrarías con la cámara
+      // En una implementación real, aquí integrarías con mobile_scanner
       // Por ahora simulamos diferentes resultados para testing
       await Future.delayed(const Duration(seconds: 2));
       
@@ -15,11 +15,7 @@ class QRService {
       
       return '${testStudents[randomIndex]}|${DateTime.now().millisecondsSinceEpoch}';
     } on PlatformException catch (e) {
-      if (e.code == 'BarcodeScanner.CameraAccessDenied') {
-        throw Exception('Permiso de cámara denegado');
-      } else {
-        throw Exception('Error desconocido: $e');
-      }
+      throw Exception('Error al escanear QR: $e');
     }
   }
 
@@ -33,6 +29,7 @@ class QRService {
 
   // Validar que el QR sea de un alumno del grupo actual
   static bool validarAlumnoEnGrupo(String studentId, List<dynamic> alumnos) {
-    return alumnos.any((alumno) => alumno.id.toString() == studentId.replaceAll('AL', ''));
+    final studentNumber = studentId.replaceAll('AL', '');
+    return alumnos.any((alumno) => alumno.id.toString() == studentNumber);
   }
 }

@@ -10,6 +10,17 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
+    namespace "com.example.docente_app"  # ✅ Asegúrate de tener esto
+    compileSdk 34  # ✅ Usa al menos 34
+    
+    defaultConfig {
+        applicationId "com.example.docente_app"
+        minSdk 21  # ✅ Mínimo 21
+        targetSdk 34  # ✅ Usa 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

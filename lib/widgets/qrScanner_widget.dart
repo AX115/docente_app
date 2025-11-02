@@ -1,4 +1,3 @@
-// widgets/qr_scanner_widget.dart
 import 'package:flutter/material.dart';
 import '../services/qr_service.dart';
 
@@ -74,7 +73,6 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
       // Actualizar estado localmente
       alumno.asistenciaEstado = 'presente';
       
-      // Aquí podrías hacer una llamada a la API si es necesario
       print('Asistencia QR registrada: $studentId - Grupo: ${widget.grupoId}');
       
     } catch (e) {
@@ -88,8 +86,8 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
       SnackBar(
         content: Text(
           mensaje,
-          style: TextStyle(
-            color: esExitoso ? Colors.white : Colors.white,
+          style: const TextStyle(
+            color: Colors.white,
           ),
         ),
         backgroundColor: esExitoso ? Colors.green : Colors.red,
@@ -123,7 +121,7 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Escanea el código QR de un alumno para registrar asistencia automáticamente',
+              'Simulación: Presiona el botón para simular escaneo de QR',
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.grey,
@@ -147,7 +145,7 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
                       )
                     : const Icon(Icons.qr_code_scanner),
                 label: Text(
-                  _isScanning ? 'Escaneando...' : 'Escanear Código QR',
+                  _isScanning ? 'Escaneando...' : 'Simular Escaneo QR',
                   style: const TextStyle(fontSize: 16),
                 ),
                 style: ElevatedButton.styleFrom(
