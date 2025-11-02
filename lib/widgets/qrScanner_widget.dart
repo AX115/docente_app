@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import '../services/qr_service.dart';
+import '../models/alumno.dart';
 
 class QRScannerWidget extends StatefulWidget {
   final int grupoId;
-  final List<dynamic> alumnos;
+  final List<Alumno> alumnos;
   final Function(String) onAsistenciaRegistrada;
 
   const QRScannerWidget({
@@ -40,9 +41,20 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
         final alumnoValido = QRService.validarAlumnoEnGrupo(studentId, widget.alumnos);
         
         if (alumnoValido) {
-          // Registrar asistencia automáticamente como "presente"
-          await _registrarAsistenciaQR(studentId);
-          _mostrarResultado('✅ Asistencia registrada\nAlumno: $studentId', true);
+          // Buscar el alumno en la lista para obtener su ID real
+          final alumno = widget.alumnos.firstWhere(
+            (a) => a.id.toString() == studentId.replaceAll('AL', ''),
+          );
+
+          // CORREGIDO: Registrar asistencia via API con el método actualizado
+          await QRService.registrarAsistenciaQR(
+            alumnoId: alumno.id,
+            grupoId: widget.grupoId,
+            estado: 'presente',
+            observaciones: 'Registro automático por QR',
+          );
+
+          _mostrarResultado('✅ Asistencia registrada\nAlumno: ${alumno.nombreCompleto}', true);
           widget.onAsistenciaRegistrada(studentId);
         } else {
           _mostrarResultado('❌ Alumno no pertenece a este grupo\nID: $studentId', false);
@@ -60,24 +72,6 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
       setState(() {
         _isScanning = false;
       });
-    }
-  }
-
-  Future<void> _registrarAsistenciaQR(String studentId) async {
-    try {
-      // Buscar el alumno en la lista
-      final alumno = widget.alumnos.firstWhere(
-        (a) => a.id.toString() == studentId.replaceAll('AL', ''),
-      );
-
-      // Actualizar estado localmente
-      alumno.asistenciaEstado = 'presente';
-      
-      print('Asistencia QR registrada: $studentId - Grupo: ${widget.grupoId}');
-      
-    } catch (e) {
-      print('Error al registrar asistencia QR: $e');
-      throw Exception('No se pudo registrar la asistencia');
     }
   }
 
@@ -121,7 +115,7 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Simulación: Presiona el botón para simular escaneo de QR',
+              'Escanea el código QR de un alumno para registrar asistencia automáticamente',
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.grey,
@@ -145,7 +139,7 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
                       )
                     : const Icon(Icons.qr_code_scanner),
                 label: Text(
-                  _isScanning ? 'Escaneando...' : 'Simular Escaneo QR',
+                  _isScanning ? 'Escaneando...' : 'Escanear Código QR',
                   style: const TextStyle(fontSize: 16),
                 ),
                 style: ElevatedButton.styleFrom(

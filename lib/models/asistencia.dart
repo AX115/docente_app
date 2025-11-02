@@ -5,7 +5,7 @@ class Asistencia {
   final DateTime fecha;
   final String estado; // presente, ausente, justificado, tardanza
   final String? observaciones;
-  final DateTime fecha_registro; // Cambiado de fechaCreacion
+  final DateTime fecha_registro;
 
   Asistencia({
     required this.id,
@@ -17,15 +17,17 @@ class Asistencia {
     required this.fecha_registro,
   });
 
-  factory Asistencia.fromJson(Map<String, dynamic> json) {
+    factory Asistencia.fromJson(Map<String, dynamic> json) {
     return Asistencia(
-      id: json['id'],
+      id: json['id'] ?? 0,
       grupo_id: json['grupo_id'],
       alumno_id: json['alumno_id'],
       fecha: DateTime.parse(json['fecha']),
       estado: json['estado'],
       observaciones: json['observaciones'],
-      fecha_registro: DateTime.parse(json['fecha_registro']), // Asegúrate que coincida con tu API
+      fecha_registro: json['fecha_registro'] != null 
+          ? DateTime.parse(json['fecha_registro']) 
+          : DateTime.now(), // Manejar null
     );
   }
 

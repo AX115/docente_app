@@ -383,6 +383,33 @@ class ApiService {
     }
   }
 
+  // POST: Registrar asistencia individual por QR
+  static Future<void> registrarAsistenciaQR(Map<String, dynamic> asistencia) async {
+    try {
+      print('🎯 REGISTRANDO ASISTENCIA QR');
+      print('📦 Datos: $asistencia');
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/asistencia'),
+        headers: headers,
+        body: json.encode([asistencia]), // Enviar como lista para compatibilidad
+      ).timeout(timeoutDuration);
+
+      print('📡 Respuesta QR - Status: ${response.statusCode}');
+      print('📡 Body: ${response.body}');
+
+      if (response.statusCode == 200) {
+        print('✅ Asistencia QR registrada correctamente');
+        return;
+      } else {
+        throw Exception('Error ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      print('❌ Error en registrarAsistenciaQR: $e');
+      rethrow;
+    }
+  }
+
   // ========== MÉTODOS DE UTILIDAD ==========
 
   // Método auxiliar para formatear fecha en formato YYYY-MM-DD

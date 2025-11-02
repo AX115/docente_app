@@ -152,21 +152,29 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
     });
   }
 
-  // NUEVO: Manejar asistencia registrada por QR
   void _onAsistenciaQRRegistrada(String studentId) {
-    // Actualizar la lista local
-    final index = _alumnos.indexWhere(
-      (a) => a.id.toString() == studentId.replaceAll('AL', ''),
+  // Buscar el alumno en la lista
+  final index = _alumnos.indexWhere(
+    (a) => a.id.toString() == studentId.replaceAll('AL', ''),
+  );
+  
+  if (index != -1) {
+    setState(() {
+      _alumnos[index].asistenciaEstado = 'presente';
+    });
+    
+    // Mostrar confirmación
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('✅ Asistencia QR registrada para ${_alumnos[index].nombreCompleto}'),
+        backgroundColor: Colors.green,
+      ),
     );
     
-    if (index != -1) {
-      setState(() {
-        _alumnos[index].asistenciaEstado = 'presente';
-      });
-      
-      _mostrarError('✅ Asistencia QR registrada para ${_alumnos[index].nombreCompleto}');
-    }
+    // Guardar automáticamente después del QR
+    _guardarAsistencias();
   }
+}
 
   Future<void> _guardarAsistencias() async {
     if (_grupoSeleccionado == null) return;
