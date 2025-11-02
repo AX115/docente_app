@@ -4,6 +4,7 @@ import '../models/grupo.dart';
 import '../services/api_service.dart';
 import 'tareas_screen.dart';
 import '../widgets/grupo_card.dart';
+import '../screens/generarQrScreen.dart';
 
 class GruposScreen extends StatefulWidget {
   const GruposScreen({super.key});
@@ -321,6 +322,19 @@ class _GruposScreenState extends State<GruposScreen> {
               onPressed: () => Navigator.pop(context),
               child: const Text('Cancelar'),
             ),
+            ListTile(
+              leading: const Icon(Icons.qr_code, color: Colors.purple),
+              title: const Text('Generar Códigos QR'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => GenerarQRScreen(grupoId: grupo.id),
+      ),
+    );
+  },
+),
           ],
         ),
       ),

@@ -4,6 +4,7 @@ import '../services/api_service.dart';
 import '../models/grupo.dart';
 import '../models/alumno.dart';
 import '../models/asistencia.dart';
+import '../widgets/qrScanner_widget.dart';
 
 class AsistenciaScreen extends StatefulWidget {
   final int? grupoId;
@@ -49,7 +50,7 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
     setState(() {
       _grupoSeleccionado = grupo;
     });
-    _cargarAlumnos(); // CORREGIDO: faltaba llamar a este método
+    _cargarAlumnos();
   }
 
   Future<void> _cargarGrupos() async {
@@ -90,7 +91,7 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
       );
 
       final asistenciasMap = {
-        for (var asistencia in asistenciasExistentes) asistencia.alumno_id: asistencia // CORREGIDO: alumno_id -> alumnoId
+        for (var asistencia in asistenciasExistentes) asistencia.alumno_id: asistencia
       };
 
       // Asignar estados de asistencia a cada alumno
@@ -100,7 +101,7 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
           alumno.asistenciaEstado = asistencia.estado;
           alumno.asistenciaId = asistencia.id;
         } else {
-          alumno.asistenciaEstado = 'presente'; // Estado por defecto en minúsculas
+          alumno.asistenciaEstado = 'presente';
           alumno.asistenciaId = null;
         }
       }
@@ -147,8 +148,24 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
 
   void _cambiarEstadoAsistencia(int index, String estado) {
     setState(() {
-      _alumnos[index].asistenciaEstado = estado.toLowerCase(); // Asegurar minúsculas
+      _alumnos[index].asistenciaEstado = estado.toLowerCase();
     });
+  }
+
+  // NUEVO: Manejar asistencia registrada por QR
+  void _onAsistenciaQRRegistrada(String studentId) {
+    // Actualizar la lista local
+    final index = _alumnos.indexWhere(
+      (a) => a.id.toString() == studentId.replaceAll('AL', ''),
+    );
+    
+    if (index != -1) {
+      setState(() {
+        _alumnos[index].asistenciaEstado = 'presente';
+      });
+      
+      _mostrarError('✅ Asistencia QR registrada para ${_alumnos[index].nombreCompleto}');
+    }
   }
 
   Future<void> _guardarAsistencias() async {
@@ -162,12 +179,12 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
       final asistencias = _alumnos.map((alumno) {
         return Asistencia(
           id: alumno.asistenciaId ?? 0,
-          grupo_id: _grupoSeleccionado!.id, // CORREGIDO: grupo_id -> grupoId
-          alumno_id: alumno.id, // CORREGIDO: alumno_id -> alumnoId
+          grupo_id: _grupoSeleccionado!.id,
+          alumno_id: alumno.id,
           fecha: _fechaSeleccionada,
-          estado: alumno.asistenciaEstado ?? 'presente', // Usar minúsculas
+          estado: alumno.asistenciaEstado ?? 'presente',
           observaciones: null,
-          fecha_registro: DateTime.now(), // CORREGIDO: fecha_registro -> fechaRegistro
+          fecha_registro: DateTime.now(),
         );
       }).toList();
 
@@ -308,6 +325,17 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
             if (widget.grupoId != null && _grupoSeleccionado != null)
               const SizedBox(height: 16),
 
+            // NUEVO: Widget QR Scanner
+            if (_grupoSeleccionado != null && _alumnos.isNotEmpty)
+              QRScannerWidget(
+                grupoId: _grupoSeleccionado!.id,
+                alumnos: _alumnos,
+                onAsistenciaRegistrada: _onAsistenciaQRRegistrada,
+              ),
+
+            if (_grupoSeleccionado != null && _alumnos.isNotEmpty)
+              const SizedBox(height: 16),
+
             if (_grupoSeleccionado != null && _asistenciasCargadas)
               Expanded(
                 child: Card(
@@ -407,7 +435,7 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    alumno.nombreCompleto, // CORREGIDO: nombre_completo -> nombreCompleto
+                    alumno.nombreCompleto,
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
