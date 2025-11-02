@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'grupos_screen.dart';
 import 'tareas_screen.dart';
 import 'asistencias_screen.dart';
+import '../screens/generarQrScreen.dart'; // NUEVO: Importar pantalla QR
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -91,6 +92,25 @@ class HomeScreen extends StatelessWidget {
                           );
                         },
                       ),
+
+                      const SizedBox(height: 24.0),
+                      
+                      // NUEVO: Tarjeta Códigos QR
+                      _buildOptionCard(
+                        context: context,
+                        title: 'Códigos QR',
+                        subtitle: 'Generar y gestionar códigos QR para alumnos',
+                        icon: Icons.qr_code_2_rounded,
+                        iconColor: Colors.purple,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF8E2DE2), Color(0xFF4A00E0)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        onTap: () {
+                          _mostrarOpcionesQR(context);
+                        },
+                      ),
                       
                       const SizedBox(height: 40.0), // Espacio antes del footer
                       
@@ -105,6 +125,181 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  // NUEVO: Diálogo para opciones QR
+  void _mostrarOpcionesQR(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text(
+          'Sistema de Códigos QR',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Selecciona una opción:',
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey[700],
+              ),
+            ),
+            const SizedBox(height: 16),
+            
+            // Opción 1: Generar QR
+            _buildOpcionQR(
+              context,
+              icon: Icons.qr_code_2_rounded,
+              title: 'Generar Códigos QR',
+              subtitle: 'Crear códigos QR para todos los alumnos de un grupo',
+              color: Colors.purple,
+              onTap: () {
+                Navigator.pop(context);
+                _navegarAGenerarQR(context);
+              },
+            ),
+            const SizedBox(height: 12),
+            
+            // Opción 2: Escanear QR
+            _buildOpcionQR(
+              context,
+              icon: Icons.qr_code_scanner_rounded,
+              title: 'Escanear Código QR',
+              subtitle: 'Escanear código de alumno para registrar asistencia',
+              color: Colors.blue,
+              onTap: () {
+                Navigator.pop(context);
+                _navegarAEscanearQR(context);
+              },
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // NUEVO: Widget para opciones QR
+  Widget _buildOpcionQR(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: color.withOpacity(0.3)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  icon,
+                  color: color,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: color,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // NUEVO: Navegar a generar QR
+  void _navegarAGenerarQR(BuildContext context) {
+    // Primero navegar a grupos para seleccionar uno
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const GruposScreen(),
+      ),
+    ).then((_) {
+      // Mostrar instrucción después de regresar de grupos
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Mantén presionado un grupo y selecciona "Generar Códigos QR"'),
+          backgroundColor: Colors.purple,
+          duration: Duration(seconds: 4),
+        ),
+      );
+    });
+  }
+
+  // NUEVO: Navegar a escanear QR
+  void _navegarAEscanearQR(BuildContext context) {
+    // Navegar directamente a asistencia donde está el escáner QR
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const AsistenciaScreen(),
+      ),
+    ).then((_) {
+      // Mostrar instrucción después de regresar
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Selecciona un grupo y usa el botón "Simular Escaneo QR"'),
+          backgroundColor: Colors.blue,
+          duration: Duration(seconds: 4),
+        ),
+      );
+    });
   }
   
   Widget _buildHeader() {
@@ -146,7 +341,7 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 8),
         // Subtítulo
         Text(
-          'Gestiona tus grupos y tareas académicas',
+          'Gestiona tus grupos, tareas y asistencias con QR',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w400,
@@ -263,13 +458,13 @@ class HomeScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              Icons.lightbulb_outline_rounded,
+              Icons.qr_code_2_rounded,
               size: 16,
               color: Colors.grey[500],
             ),
             const SizedBox(width: 8),
             Text(
-              'Sistema Académico v2.0',
+              'Sistema Académico v2.0 con QR',
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.grey[500],

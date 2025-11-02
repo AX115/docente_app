@@ -1,10 +1,10 @@
-import 'package:docente_app/screens/asistencias_screen.dart';
 import 'package:flutter/material.dart';
 import '../models/grupo.dart';
 import '../services/api_service.dart';
-import 'tareas_screen.dart';
+import '../screens/tareas_screen.dart';
+import '../screens/asistencias_screen.dart';
+import '../screens/generarQrScreen.dart'; // CORREGIDO: nombre del archivo
 import '../widgets/grupo_card.dart';
-import '../screens/generarQrScreen.dart';
 
 class GruposScreen extends StatefulWidget {
   const GruposScreen({super.key});
@@ -280,9 +280,11 @@ class _GruposScreenState extends State<GruposScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Opción: Ver Tareas
             ListTile(
               leading: const Icon(Icons.assignment, color: Colors.blue),
               title: const Text('Ver Tareas'),
+              subtitle: const Text('Gestionar tareas del grupo'),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -293,9 +295,12 @@ class _GruposScreenState extends State<GruposScreen> {
                 );
               },
             ),
+            
+            // Opción: Tomar Asistencia
             ListTile(
               leading: const Icon(Icons.people_alt, color: Colors.green),
               title: const Text('Tomar Asistencia'),
+              subtitle: const Text('Registrar asistencia de alumnos'),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -309,32 +314,39 @@ class _GruposScreenState extends State<GruposScreen> {
                 );
               },
             ),
+            
+            // NUEVO: Opción Generar Códigos QR (AGREGADA CORRECTAMENTE)
             ListTile(
-              leading: const Icon(Icons.delete, color: Colors.red),
-              title: const Text('Eliminar Grupo'),
-              onTap: () {
-                Navigator.pop(context);
-                _borrarGrupo(grupo);
-              },
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancelar'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.qr_code, color: Colors.purple),
+              leading: const Icon(Icons.qr_code_2_rounded, color: Colors.purple),
               title: const Text('Generar Códigos QR'),
+              subtitle: const Text('Crear códigos QR para alumnos'),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => GenerarQRScreen(grupoId: grupo.id),
-      ),
-    );
-  },
-),
+                  ),
+                );
+              },
+            ),
+            
+            // Opción: Eliminar Grupo
+            ListTile(
+              leading: const Icon(Icons.delete, color: Colors.red),
+              title: const Text('Eliminar Grupo'),
+              subtitle: const Text('Eliminar permanentemente'),
+              onTap: () {
+                Navigator.pop(context);
+                _borrarGrupo(grupo);
+              },
+            ),
+            
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
           ],
         ),
       ),
