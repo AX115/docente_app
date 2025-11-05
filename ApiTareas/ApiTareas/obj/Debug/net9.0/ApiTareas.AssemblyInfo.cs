@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ApiTareas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1c0133a8f90dfc617bf7b76f5304e5e8c78b748")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+248e3c12e56d94a83ca13c0456e9a3c491f260dd")]
 [assembly: System.Reflection.AssemblyProductAttribute("ApiTareas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ApiTareas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

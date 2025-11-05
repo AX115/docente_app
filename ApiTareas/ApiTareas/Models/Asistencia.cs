@@ -8,7 +8,7 @@
         public DateTime fecha { get; set; }
         public string estado { get; set; } = "Presente";
         public string? observaciones { get; set; }
-        public DateTime fecha_creacion { get; set; } = DateTime.Now;
+        public DateTime fecha_registro { get; set; } = DateTime.Now;
 
         public Alumno? Alumno { get; set; }
     }

@@ -626,10 +626,6 @@
             "type": "string",
             "nullable": true
           },
-          "apellidos": {
-            "type": "string",
-            "nullable": true
-          },
           "matricula": {
             "type": "string",
             "nullable": true
@@ -682,7 +678,7 @@
             "type": "string",
             "nullable": true
           },
-          "fecha_creacion": {
+          "fecha_registro": {
             "type": "string",
             "format": "date-time"
           },

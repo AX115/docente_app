@@ -92,7 +92,7 @@ namespace ApiTareas.Controllers
 
                 alumno.nombre_completo = alumnoActualizado.nombre_completo;
                 alumno.matricula = alumnoActualizado.matricula;
-                alumno.apellidos = alumnoActualizado.apellidos;
+                // alumno.apellidos = alumnoActualizado.apellidos;
                 alumno.grupo_id = alumnoActualizado.grupo_id;
 
                 await _context.SaveChangesAsync();
