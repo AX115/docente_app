@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj": {}
+    "C:\\Users\\jevac\\Desktop\\CLASES\\PROG DISPOSITIVOS MOV\\Parcial 2\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj": {}
   },
   "projects": {
-    "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj": {
+    "C:\\Users\\jevac\\Desktop\\CLASES\\PROG DISPOSITIVOS MOV\\Parcial 2\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
+        "projectUniqueName": "C:\\Users\\jevac\\Desktop\\CLASES\\PROG DISPOSITIVOS MOV\\Parcial 2\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
         "projectName": "ApiTareas",
-        "projectPath": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
-        "packagesPath": "C:\\Users\\adead\\.nuget\\packages\\",
-        "outputPath": "C:\\UNI\\Programacion Movil\\Proyectos\\docente_app\\ApiTareas\\ApiTareas\\obj\\",
+        "projectPath": "C:\\Users\\jevac\\Desktop\\CLASES\\PROG DISPOSITIVOS MOV\\Parcial 2\\docente_app\\ApiTareas\\ApiTareas\\ApiTareas.csproj",
+        "packagesPath": "C:\\Users\\jevac\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jevac\\Desktop\\CLASES\\PROG DISPOSITIVOS MOV\\Parcial 2\\docente_app\\ApiTareas\\ApiTareas\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\adead\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\jevac\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -97,7 +97,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
