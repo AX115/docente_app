@@ -46,7 +46,7 @@ class _QRScannerWidgetState extends State<QRScannerWidget> {
             (a) => a.id.toString() == studentId.replaceAll('AL', ''),
           );
 
-          // CORREGIDO: Registrar asistencia via API con el método actualizado
+          // Registrar asistencia via API
           await QRService.registrarAsistenciaQR(
             alumnoId: alumno.id,
             grupoId: widget.grupoId,

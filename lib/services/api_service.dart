@@ -165,6 +165,47 @@ class ApiService {
     }
   }
 
+  // NUEVO: POST: Crear alumno
+  static Future<Alumno> crearAlumno(Alumno alumno) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/alumnos'),
+        headers: headers,
+        body: json.encode(alumno.toJson()),
+      ).timeout(timeoutDuration);
+
+      print('📝 POST Crear Alumno - Status: ${response.statusCode}');
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return Alumno.fromJson(json.decode(response.body));
+      } else {
+        throw Exception('Error al crear alumno: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('❌ Error en crearAlumno: $e');
+      rethrow;
+    }
+  }
+
+  // GET: Verificar si matrícula ya existe en el grupo
+  static Future<bool> verificarMatriculaEnGrupo(String matricula, int grupoId) async {
+    try {
+      final response = await http.get(
+        Uri.parse('$baseUrl/alumnos/verificar-matricula?matricula=$matricula&grupoId=$grupoId'),
+        headers: headers,
+      ).timeout(timeoutDuration);
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        return responseData['existe'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('❌ Error en verificarMatriculaEnGrupo: $e');
+      return false;
+    }
+  }
+
   // ========== TAREAS ==========
 
   // GET: Obtener tareas (con filtro opcional por grupo)

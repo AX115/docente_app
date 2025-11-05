@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'grupos_screen.dart';
 import 'tareas_screen.dart';
 import 'asistencias_screen.dart';
-import '../screens/generarQrScreen.dart'; // NUEVO: Importar pantalla QR
+// NUEVO: Importar pantalla QR
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

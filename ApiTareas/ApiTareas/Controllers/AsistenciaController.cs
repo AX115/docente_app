@@ -103,7 +103,7 @@ namespace ApiTareas.Controllers
         {
             var alumnos = await _context.Alumnos
                 .Where(a => a.grupo_id == grupoId && a.activo)
-                .OrderBy(a => a.nombre)
+                .OrderBy(a => a.nombre_completo)
                 .ToListAsync();
 
             return Ok(alumnos);

@@ -1,5 +1,121 @@
 [
   {
+    "ContainingType": "ApiTareas.Controllers.AlumnosController",
+    "Method": "ObtenerAlumnos",
+    "RelativePath": "api/Alumnos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AlumnosController",
+    "Method": "CrearAlumno",
+    "RelativePath": "api/Alumnos",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "alumno",
+        "Type": "ApiTareas.Models.Alumno",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AlumnosController",
+    "Method": "ObtenerAlumno",
+    "RelativePath": "api/Alumnos/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AlumnosController",
+    "Method": "ActualizarAlumno",
+    "RelativePath": "api/Alumnos/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "alumnoActualizado",
+        "Type": "ApiTareas.Models.Alumno",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AlumnosController",
+    "Method": "EliminarAlumno",
+    "RelativePath": "api/Alumnos/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AlumnosController",
+    "Method": "ObtenerAlumnosPorGrupo",
+    "RelativePath": "api/Alumnos/grupo/{grupoId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "grupoId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.AlumnosController",
+    "Method": "VerificarMatricula",
+    "RelativePath": "api/Alumnos/verificar-matricula",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "matricula",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "grupoId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "ApiTareas.Controllers.AsistenciasController",
     "Method": "RegistrarAsistencia",
     "RelativePath": "api/Asistencias",
@@ -89,6 +205,22 @@
       {
         "Name": "grupo",
         "Type": "ApiTareas.Models.Grupos",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiTareas.Controllers.GruposController",
+    "Method": "ObtenerAlumnosDelGrupo",
+    "RelativePath": "api/Grupos/{grupoId}/alumnos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "grupoId",
+        "Type": "System.Int32",
         "IsRequired": true
       }
     ],

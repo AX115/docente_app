@@ -264,3 +264,4 @@ C:\UNI\Programacion Movil\Proyectos\docente_app\ApiTareas\ApiTareas\obj\Debug\ne
 C:\UNI\Programacion Movil\Proyectos\docente_app\ApiTareas\ApiTareas\obj\Debug\net9.0\ApiTareas.csproj.Up2Date
 C:\UNI\Programacion Movil\Proyectos\docente_app\ApiTareas\ApiTareas\obj\Debug\net9.0\ApiTareas.genruntimeconfig.cache
 C:\UNI\Programacion Movil\Proyectos\docente_app\ApiTareas\ApiTareas\obj\Debug\net9.0\ref\ApiTareas.dll
+C:\UNI\Programacion Movil\Proyectos\docente_app\ApiTareas\ApiTareas\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll

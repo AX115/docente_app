@@ -35,6 +35,17 @@ namespace ApiTareas.Controllers
             return Ok(tareas);
         }
 
+        // GET: Obtener alumnos de un grupo específico
+        [HttpGet("{grupoId}/alumnos")]
+        public async Task<IActionResult> ObtenerAlumnosDelGrupo(int grupoId)
+        {
+            var alumnos = await _context.Alumnos
+                .Where(a => a.grupo_id == grupoId && a.activo)
+                .ToListAsync();
+
+            return Ok(alumnos);
+        }
+
         // GET: Obtener grupo por ID
         [HttpGet("{id}")]
         public async Task<IActionResult> ObtenerGrupo(int id)
@@ -63,9 +74,9 @@ namespace ApiTareas.Controllers
             grupo.activo = false;
             await _context.SaveChangesAsync();
 
-            // Devolver OK sin contenido o con mensaje
             return Ok(new { message = "Grupo eliminado correctamente" });
         }
+
         [HttpPost]
         public async Task<IActionResult> CrearGrupo([FromBody] Grupos grupo)
         {
@@ -74,7 +85,6 @@ namespace ApiTareas.Controllers
                 _context.Grupos.Add(grupo);
                 await _context.SaveChangesAsync();
 
-                // Devolver el grupo creado con su ID
                 return Ok(grupo);
             }
             catch (Exception ex)

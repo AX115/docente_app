@@ -12,7 +12,7 @@ namespace ApiTareas.Data
 
         public DbSet<Tarea> Tareas { get; set; }
         public DbSet<Grupos> Grupos { get; set; }
-        public DbSet<Asistencia> Asistencias { get; set; } // ¡ESTA LÍNEA FALTABA!
+        public DbSet<Asistencia> Asistencias { get; set; }
         public DbSet<Alumno> Alumnos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -32,6 +32,12 @@ namespace ApiTareas.Data
                 .WithMany()
                 .HasForeignKey(a => a.grupo_id)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // Configurar índice único para matrícula por grupo (opcional)
+            modelBuilder.Entity<Alumno>()
+                .HasIndex(a => new { a.matricula, a.grupo_id })
+                .IsUnique()
+                .HasFilter("matricula IS NOT NULL AND activo = 1");
         }
     }
 }

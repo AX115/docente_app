@@ -4,7 +4,7 @@ import '../services/api_service.dart';
 import '../models/grupo.dart';
 import '../models/alumno.dart';
 import '../models/asistencia.dart';
-import '../widgets/qrScanner_widget.dart';
+import '../widgets/qrScanner_widget.dart'; // CORREGIDO: Importar el widget correcto
 
 class AsistenciaScreen extends StatefulWidget {
   final int? grupoId;
@@ -153,28 +153,28 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
   }
 
   void _onAsistenciaQRRegistrada(String studentId) {
-  // Buscar el alumno en la lista
-  final index = _alumnos.indexWhere(
-    (a) => a.id.toString() == studentId.replaceAll('AL', ''),
-  );
-  
-  if (index != -1) {
-    setState(() {
-      _alumnos[index].asistenciaEstado = 'presente';
-    });
-    
-    // Mostrar confirmación
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('✅ Asistencia QR registrada para ${_alumnos[index].nombreCompleto}'),
-        backgroundColor: Colors.green,
-      ),
+    // Buscar el alumno en la lista
+    final index = _alumnos.indexWhere(
+      (a) => a.id.toString() == studentId.replaceAll('AL', ''),
     );
     
-    // Guardar automáticamente después del QR
-    _guardarAsistencias();
+    if (index != -1) {
+      setState(() {
+        _alumnos[index].asistenciaEstado = 'presente';
+      });
+      
+      // Mostrar confirmación
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('✅ Asistencia QR registrada para ${_alumnos[index].nombreCompleto}'),
+          backgroundColor: Colors.green,
+        ),
+      );
+      
+      // Guardar automáticamente después del QR
+      _guardarAsistencias();
+    }
   }
-}
 
   Future<void> _guardarAsistencias() async {
     if (_grupoSeleccionado == null) return;
@@ -333,9 +333,9 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
             if (widget.grupoId != null && _grupoSeleccionado != null)
               const SizedBox(height: 16),
 
-            // NUEVO: Widget QR Scanner
+            // CORREGIDO: Widget QR Scanner para asistencias
             if (_grupoSeleccionado != null && _alumnos.isNotEmpty)
-              QRScannerWidget(
+              QRScannerWidget( // AHORA SÍ EXISTE ESTE WIDGET
                 grupoId: _grupoSeleccionado!.id,
                 alumnos: _alumnos,
                 onAsistenciaRegistrada: _onAsistenciaQRRegistrada,

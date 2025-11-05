@@ -3,7 +3,8 @@ import '../models/grupo.dart';
 import '../services/api_service.dart';
 import '../screens/tareas_screen.dart';
 import '../screens/asistencias_screen.dart';
-import '../screens/generarQrScreen.dart'; // CORREGIDO: nombre del archivo
+import '../screens/generarQrScreen.dart';
+import '../screens/agregarAlumnoQr_screen.dart';
 import '../widgets/grupo_card.dart';
 
 class GruposScreen extends StatefulWidget {
@@ -315,9 +316,28 @@ class _GruposScreenState extends State<GruposScreen> {
               },
             ),
             
-            // NUEVO: Opción Generar Códigos QR (AGREGADA CORRECTAMENTE)
+            // NUEVO: Opción Agregar Alumnos con QR
             ListTile(
-              leading: const Icon(Icons.qr_code_2_rounded, color: Colors.purple),
+              leading: const Icon(Icons.person_add_alt_1, color: Colors.purple),
+              title: const Text('Agregar Alumnos con QR'),
+              subtitle: const Text('Escanear códigos QR para agregar alumnos'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AgregarAlumnoQRScreen(
+                      grupoId: grupo.id,
+                      nombreGrupo: grupo.nombreGrupo,
+                    ),
+                  ),
+                );
+              },
+            ),
+            
+            // Opción: Generar Códigos QR
+            ListTile(
+              leading: const Icon(Icons.qr_code_2_rounded, color: Colors.orange),
               title: const Text('Generar Códigos QR'),
               subtitle: const Text('Crear códigos QR para alumnos'),
               onTap: () {
