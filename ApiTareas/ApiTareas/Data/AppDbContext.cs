@@ -33,7 +33,7 @@ namespace ApiTareas.Data
                 .HasForeignKey(a => a.grupo_id)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Configurar índice único para matrícula por grupo (opcional)
+            // Configurar índice único para matrícula por grupo
             modelBuilder.Entity<Alumno>()
                 .HasIndex(a => new { a.matricula, a.grupo_id })
                 .IsUnique()

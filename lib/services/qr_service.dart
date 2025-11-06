@@ -7,7 +7,7 @@ import '../models/asistencia.dart';
 class QRService {
   static MobileScannerController? scannerController;
 
-  // Escanear QR para añadir alumno
+  /* // Escanear QR para añadir alumno
   static Future<String?> scanQRForAlumno() async {
     try {
       await Future.delayed(const Duration(seconds: 2));
@@ -27,7 +27,7 @@ class QRService {
     } on PlatformException catch (e) {
       throw Exception('Error al escanear QR: $e');
     }
-  }
+  } */
 
   // Escanear QR real con la cámara (para asistencia)
   static Future<String?> scanQR() async {

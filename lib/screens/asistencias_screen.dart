@@ -4,7 +4,7 @@ import '../services/api_service.dart';
 import '../models/grupo.dart';
 import '../models/alumno.dart';
 import '../models/asistencia.dart';
-import '../widgets/qrScanner_widget.dart'; // CORREGIDO: Importar el widget correcto
+import '../widgets/qrScanner_widget.dart';
 
 class AsistenciaScreen extends StatefulWidget {
   final int? grupoId;
@@ -333,9 +333,8 @@ class _AsistenciaScreenState extends State<AsistenciaScreen> {
             if (widget.grupoId != null && _grupoSeleccionado != null)
               const SizedBox(height: 16),
 
-            // CORREGIDO: Widget QR Scanner para asistencias
             if (_grupoSeleccionado != null && _alumnos.isNotEmpty)
-              QRScannerWidget( // AHORA SÍ EXISTE ESTE WIDGET
+              QRScannerWidget(
                 grupoId: _grupoSeleccionado!.id,
                 alumnos: _alumnos,
                 onAsistenciaRegistrada: _onAsistenciaQRRegistrada,

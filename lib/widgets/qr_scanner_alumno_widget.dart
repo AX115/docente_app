@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import '../services/qr_service.dart';
 import '../models/alumno.dart';
 
@@ -19,59 +20,100 @@ class QRScannerAlumnoWidget extends StatefulWidget {
 }
 
 class _QRScannerAlumnoWidgetState extends State<QRScannerAlumnoWidget> {
+  MobileScannerController cameraController = MobileScannerController();
   bool _isScanning = false;
   String _ultimoResultado = '';
   final List<Alumno> _alumnosRegistrados = [];
+  bool _cameraActive = false;
 
-  Future<void> _scanQRForAlumno() async {
+  @override
+  void dispose() {
+    cameraController.dispose();
+    super.dispose();
+  }
+
+  void _onQRCodeDetected(BarcodeCapture capture) {
+    final List<Barcode> barcodes = capture.barcodes;
+    
+    if (barcodes.isNotEmpty && !_isScanning) {
+      final String qrResult = barcodes.first.rawValue ?? '';
+      
+      if (qrResult.isNotEmpty) {
+        _procesarQRResultado(qrResult);
+      }
+    }
+  }
+
+  Future<void> _procesarQRResultado(String qrResult) async {
     if (_isScanning) return;
 
     setState(() {
       _isScanning = true;
-      _ultimoResultado = '';
     });
 
     try {
-      final qrResult = await QRService.scanQRForAlumno();
+      final qrInfo = QRService.parseQRAlumnoResult(qrResult);
+      final matricula = qrInfo['matricula']!;
+      final nombre = qrInfo['nombre']!;
+
+      // Pausar temporalmente el escáner para evitar múltiples escaneos
+      cameraController.stop();
+
+      // Mostrar diálogo de confirmación
+      final confirmar = await _mostrarDialogoConfirmacion(nombre, matricula);
       
-      if (qrResult != null && qrResult.isNotEmpty) {
-        final qrInfo = QRService.parseQRAlumnoResult(qrResult);
-        final matricula = qrInfo['matricula']!;
-        final nombre = qrInfo['nombre']!;
+      if (confirmar == true) {
+        // Registrar alumno
+        final alumnoRegistrado = await QRService.registrarAlumnoDesdeQR(
+          qrData: qrResult,
+          grupoId: widget.grupoId,
+        );
 
-        // Mostrar diálogo de confirmación
-        final confirmar = await _mostrarDialogoConfirmacion(nombre, matricula);
+        _alumnosRegistrados.add(alumnoRegistrado);
+        widget.onAlumnoRegistrado(alumnoRegistrado);
+
+        _mostrarResultado(
+          '✅ Alumno registrado\n$nombre\nMatrícula: $matricula', 
+          true
+        );
         
-        if (confirmar == true) {
-          // Registrar alumno
-          final alumnoRegistrado = await QRService.registrarAlumnoDesdeQR(
-            qrData: qrResult,
-            grupoId: widget.grupoId,
-          );
-
-          _alumnosRegistrados.add(alumnoRegistrado);
-          widget.onAlumnoRegistrado(alumnoRegistrado);
-
-          _mostrarResultado(
-            '✅ Alumno registrado\n$nombre\nMatrícula: $matricula', 
-            true
-          );
-          
-          setState(() {
-            _ultimoResultado = '$nombre ($matricula)';
-          });
-        } else {
-          _mostrarResultado('❌ Registro cancelado', false);
-        }
+        setState(() {
+          _ultimoResultado = '$nombre ($matricula)';
+        });
       } else {
-        _mostrarResultado('❌ QR no válido o vacío', false);
+        _mostrarResultado('❌ Registro cancelado', false);
       }
+
+      // Reanudar el escáner después de un breve delay
+      await Future.delayed(const Duration(seconds: 2));
+      if (mounted) {
+        cameraController.start();
+      }
+
     } catch (e) {
       _mostrarResultado('❌ Error: $e', false);
+      // Reanudar el escáner en caso de error
+      if (mounted) {
+        cameraController.start();
+      }
     } finally {
-      setState(() {
-        _isScanning = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isScanning = false;
+        });
+      }
+    }
+  }
+
+  void _toggleCamera() {
+    setState(() {
+      _cameraActive = !_cameraActive;
+    });
+    
+    if (_cameraActive) {
+      cameraController.start();
+    } else {
+      cameraController.stop();
     }
   }
 
@@ -204,27 +246,21 @@ class _QRScannerAlumnoWidgetState extends State<QRScannerAlumnoWidget> {
             ),
             const SizedBox(height: 16),
             
+            // Botón para activar/desactivar cámara
             SizedBox(
               width: double.infinity,
               height: 50,
               child: ElevatedButton.icon(
-                onPressed: _isScanning ? null : _scanQRForAlumno,
-                icon: _isScanning 
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                        ),
-                      )
-                    : const Icon(Icons.qr_code_scanner),
+                onPressed: _toggleCamera,
+                icon: _cameraActive 
+                    ? Icon(Icons.camera_alt) // Sin const
+                    : Icon(Icons.camera_alt), // Sin const
                 label: Text(
-                  _isScanning ? 'Escaneando...' : 'Escanear Código QR',
-                  style: const TextStyle(fontSize: 16),
+                  _cameraActive ? 'Apagar Cámara' : 'Activar Cámara QR',
+                  style: TextStyle(fontSize: 16), // Sin const
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
+                  backgroundColor: _cameraActive ? Colors.red : Colors.purple,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -232,6 +268,71 @@ class _QRScannerAlumnoWidgetState extends State<QRScannerAlumnoWidget> {
                 ),
               ),
             ),
+            
+            // Vista de la cámara cuando está activa
+            if (_cameraActive) ...[
+              const SizedBox(height: 16),
+              Container(
+                height: 300,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.purple, width: 2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Stack(
+                  children: [
+                    MobileScanner(
+                      controller: cameraController,
+                      onDetect: _onQRCodeDetected,
+                    ),
+                    
+                    // Overlay para ayudar al escaneo
+                    Center(
+                      child: Container(
+                        width: 200,
+                        height: 200,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white, width: 2),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    
+                    // Indicador de escaneo
+                    if (_isScanning)
+                      Container(
+                        color: Colors.black54,
+                        child: const Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              CircularProgressIndicator(color: Colors.white),
+                              SizedBox(height: 16),
+                              Text(
+                                'Procesando QR...',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              
+              const SizedBox(height: 12),
+              const Text(
+                'Enfoca el código QR dentro del marco para escanear automáticamente',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.grey,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
             
             if (_ultimoResultado.isNotEmpty) ...[
               const SizedBox(height: 12),
