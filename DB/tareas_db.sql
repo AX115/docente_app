@@ -1,5 +1,3 @@
-USE tareas_db;
-
 CREATE DATABASE IF NOT EXISTS tareas_db;
 USE tareas_db;
 
